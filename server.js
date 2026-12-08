@@ -31,6 +31,8 @@ const path = require('node:path');
 })();
 
 const PORT = Number(process.env.PORT) || 4500;
+// Mavr Student App — darslik QR kodlari shu yerga yo'naltiriladi
+const APP_URL = (process.env.APP_URL || 'https://mavr-app-production.up.railway.app').replace(/\/+$/, '');
 const ROOT = __dirname;
 
 // CRM (Mavriyat admin panel) — o'quvchi arizalari shu yerga tushadi
@@ -304,6 +306,12 @@ function serveStatic(req, res, urlPath) {
 const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
 
+    // Darslikdagi QR kodlar (mavr.uz/a/L01-A01, /h/L01, /v/L01-V1) → Mavr Student App
+    const qr = /^\/([ahvAHV])\/([A-Za-z0-9-]{1,20})\/?$/.exec(url.pathname);
+    if (qr) {
+        res.writeHead(302, { Location: `${APP_URL}/${qr[1].toLowerCase()}/${qr[2]}`, 'Cache-Control': 'no-cache' });
+        return res.end();
+    }
     if (url.pathname === '/api/health') {
         return sendJson(res, 200, {
             status: 'ok',

@@ -5,15 +5,15 @@
 window.MAVR_CONFIG = {
     // ── Aloqa ────────────────────────────────────────────────────────────────
     // TODO: haqiqiy raqamni qo'ying
-    phone: '+998 90 000 00 00',
-    phoneHref: '+998900000000',
-    telegram: 'https://t.me/mavruz',        // TODO
+    phone: '+998 90 773 32 32',
+    phoneHref: '+998907733232',
+    telegram: 'https://t.me/MavrSchool',
     instagram: 'https://instagram.com/mavr.uz', // TODO
 
     // ── Manzil ───────────────────────────────────────────────────────────────
     // TODO: markazning haqiqiy manzili
-    address: "Toshkent sh., (ko'cha nomi), (uy raqami)",
-    addressHint: "Mo'ljal: (yaqin bekat yoki bino nomi)",
+    address: "Andijon sh., Eski shahar, G'ayrat ko'chasi",
+    addressHint: "",
     workHours: 'Dushanba – Shanba: 09:00 – 19:00',
     // Google Maps'dan "Share → Embed a map" orqali olingan iframe manzili.
     // Bo'sh qoldirilsa — o'rniga chiroyli placeholder ko'rinadi.
