@@ -142,9 +142,11 @@ async function handleAriza(req, res) {
         return sendJson(res, 400, { ok: false, error: err.message });
     }
 
-    const name = clean(fields.name, 80);
+    const name = clean(fields.name, 80) || 'Sayt arizasi';
     const phone = normalizePhone(fields.phone);
-    if (!name || !phone) return sendJson(res, 400, { ok: false, error: 'Ism va telefon raqami kerak' });
+    if (!phone || phone.replace(/\D/g, '').length < 9) return sendJson(res, 400, { ok: false, error: 'Telefon raqami kerak' });
+    const LANGS = ['english', 'german', 'korean'];
+    const language = LANGS.includes(fields.language) ? fields.language : 'english';
 
     // Menejer qo'ng'iroq qilishdan oldin ko'radigan izoh
     const note = [
@@ -157,7 +159,7 @@ async function handleAriza(req, res) {
     const lead = {
         name,
         phone,
-        language: 'english',            // barcha o'quvchi arizalari — "Ingliz tili" voronkasiga
+        language,                       // 2+6 sayti: english / german / korean voronkasi
         source: 'organik',              // sayt (mavr.uz) — organik lid
         contactTime: clean(fields.contactTime, 40),
         note,
