@@ -153,6 +153,7 @@ async function handleAriza(req, res) {
         fields.formName ? 'Forma: ' + clean(fields.formName, 60) : '',
         fields.page ? 'Sahifa: ' + clean(fields.page, 40) : '',
         fields.daraja ? 'Daraja: ' + clean(fields.daraja, 40) : '',
+        fields.manba ? 'Manba: ' + clean(fields.manba, 80) : '',
         clean(fields.note, 200),
     ].filter(Boolean).join(' | ');
 
@@ -164,6 +165,9 @@ async function handleAriza(req, res) {
         contactTime: clean(fields.contactTime, 40),
         note,
         externalId: 'mavr_' + Date.now().toString(36),
+        utmSource: clean(fields.utm_source, 40) || 'sayt',
+        utmCampaign: clean(fields.utm_campaign, 80) || clean(fields.utm_medium, 40),
+        utmContent: clean(fields.utm_content, 80),
     };
 
     if (!CRM_URL || !CRM_WEBHOOK_SECRET) {
@@ -239,14 +243,14 @@ async function handleVakansiya(req, res) {
             if (application.telegram) answers['Telegram'] = application.telegram;
             if (fields.tajriba) answers['Tajriba'] = clean(fields.tajriba, 300);
             if (application.cvLink) answers['CV havola'] = application.cvLink;
-            answers['Manba'] = 'mavr.uz/vakansiyalar';
+            answers['Manba'] = clean(fields.manba, 80) || 'mavr.uz/vakansiyalar';
             const r = await fetch(CRM_URL.replace(/\/+$/, '') + '/api/hr/webhook', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'X-Webhook-Secret': CRM_WEBHOOK_SECRET },
                 body: JSON.stringify({
                     full_name: name, contact_phone: phone,
                     telegram_username: String(application.telegram || '').replace(/^@/, ''),
-                    vacancy_name: application.vakansiya, answers_labeled: answers, utm_source: 'mavr.uz',
+                    vacancy_name: application.vakansiya, answers_labeled: answers, utm_source: clean(fields.utm_source, 40) || 'sayt',
                 }),
                 signal: AbortSignal.timeout(15000),
             });
@@ -332,6 +336,18 @@ function serveStatic(req, res, urlPath) {
 
 const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+
+    // Manba havolalari: mavr.uz/ig, /yt, /tg ... (+ ixtiyoriy til: /ig/english)
+    const SRC = { ig: ['instagram', 'direct'], igb: ['instagram', 'bio'], igs: ['instagram', 'stories'], yt: ['youtube', 'video'],
+        tg: ['telegram', 'kanal'], tgb: ['telegram', 'bot'], tgg: ['telegram', 'guruh'], fb: ['facebook', 'post'],
+        tt: ['tiktok', 'video'], sms: ['sms', 'sms'], qr: ['qr', 'banner'] };
+    const sm = /^\/(ig|igb|igs|yt|tg|tgb|tgg|fb|tt|sms|qr)(?:\/(english|german|korean|vakansiyalar))?\/?$/i.exec(url.pathname);
+    if (sm) {
+        const [s, m] = SRC[sm[1].toLowerCase()];
+        const to = (sm[2] ? '/' + sm[2].toLowerCase() : '/') + `?utm_source=${s}&utm_medium=${m}` + (url.searchParams.get('c') ? '&utm_campaign=' + encodeURIComponent(url.searchParams.get('c')) : '');
+        res.writeHead(302, { Location: to, 'Cache-Control': 'no-cache' });
+        return res.end();
+    }
 
     // Darslikdagi QR kodlar (mavr.uz/a/L01-A01, /h/L01, /v/L01-V1) → Mavr Student App
     const qr = /^\/([ahvAHV])\/([A-Za-z0-9-]{1,20})\/?$/.exec(url.pathname);
