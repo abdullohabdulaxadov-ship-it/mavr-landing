@@ -209,7 +209,7 @@ async function handleVakansiya(req, res) {
         name,
         phone,
         telegram: clean(fields.telegram, 60),
-        vakansiya: clean(fields.vakansiya, 40) || 'Ko\'rsatilmagan',
+        vakansiya: clean(fields.vakansiya, 80) || 'Ko\'rsatilmagan',
         cvLink: clean(fields.cvLink, 300),
         page: clean(fields.page, 40),
         sana: new Date().toLocaleString('uz-UZ', { timeZone: 'Asia/Tashkent' }),
@@ -231,9 +231,34 @@ async function handleVakansiya(req, res) {
     // Zaxira nusxa har doim saqlanadi — Telegram ishlamay qolsa ham ariza qoladi
     await saveToInbox('vakansiya', application, file).catch(() => {});
 
+    // Asosiy yo'l: CRM → HR → Vakansiya (HR bot ham aynan shu manzilga yuboradi)
+    let crmOk = false;
+    if (CRM_URL && CRM_WEBHOOK_SECRET) {
+        try {
+            const answers = {};
+            if (application.telegram) answers['Telegram'] = application.telegram;
+            if (fields.tajriba) answers['Tajriba'] = clean(fields.tajriba, 300);
+            if (application.cvLink) answers['CV havola'] = application.cvLink;
+            answers['Manba'] = 'mavr.uz/vakansiyalar';
+            const r = await fetch(CRM_URL.replace(/\/+$/, '') + '/api/hr/webhook', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-Webhook-Secret': CRM_WEBHOOK_SECRET },
+                body: JSON.stringify({
+                    full_name: name, contact_phone: phone,
+                    telegram_username: String(application.telegram || '').replace(/^@/, ''),
+                    vacancy_name: application.vakansiya, answers_labeled: answers, utm_source: 'mavr.uz',
+                }),
+                signal: AbortSignal.timeout(15000),
+            });
+            crmOk = r.ok;
+            console.log(`[vakansiya] CRM HR: ${r.status} ism="${name}" yo'nalish=${application.vakansiya}`);
+        } catch (err) {
+            console.error('[vakansiya] CRM HR XATO:', err.message, '— ariza diskda saqlangan');
+        }
+    }
+
     if (!HR_BOT_TOKEN || !HR_CHAT_ID) {
-        console.warn('[vakansiya] HR Telegram sozlanmagan (HR_BOT_TOKEN / HR_CHAT_ID) — faqat diskka saqlandi');
-        return sendJson(res, 200, { ok: true, saved: true });
+        return sendJson(res, 200, { ok: true, crm: crmOk, saved: true });
     }
 
     try {
