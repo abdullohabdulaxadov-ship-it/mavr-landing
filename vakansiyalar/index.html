@@ -137,7 +137,7 @@ body{margin:0;background:#fff}*{box-sizing:border-box}a{color:inherit;text-decor
 <style>@media(min-width:600px){body{background:#eef0f6}.m{box-shadow:0 0 0 1px #dde5ed,0 30px 80px rgba(30,27,75,.12)}}</style><script>
 (function(){
   var PAGE_LANG=document.body.dataset.lang||'';
-  function lang(form){var r=form.querySelector('input[type=radio]:checked');if(r)return r.value;var s=form.querySelector('select');if(s)return s.value;return PAGE_LANG;}
+  function lang(form){var r=form.querySelector('input[type=radio][name^=til]:checked');if(r)return r.value;var s=form.querySelector('select');if(s)return s.value;return PAGE_LANG;}
   function code(v){v=(v||'').toLowerCase();if(v.indexOf('nemis')>-1||v==='german')return 'german';if(v.indexOf('koreys')>-1||v==='korean')return 'korean';if(v.indexOf('ingliz')>-1||v==='english')return 'english';return '';}
   document.querySelectorAll('form:not([data-hr])').forEach(function(form){
     var btn=form.querySelector('button');if(!btn)return;btn.type='submit';
@@ -146,10 +146,14 @@ body{margin:0;background:#fff}*{box-sizing:border-box}a{color:inherit;text-decor
       var tel=form.querySelector('input[type=tel]');var nm=form.querySelector('input[type=text]');
       var digits=(tel&&tel.value||'').replace(/\D/g,'');
       if(digits.length<9){tel&&tel.focus();tel&&(tel.style.borderColor='#E11D48');return;}
+      var nmv=nm&&nm.value.trim();if(nm&&!nmv){nm.focus();return;}
+      var j=form.querySelector('input[name^=joy_]:checked');if(form.querySelector('input[name^=joy_]')&&!j){var fs=form.querySelector('.locq');fs.style.outline='2px solid #E11D48';fs.style.borderRadius='16px';fs.scrollIntoView({block:'center'});return;}
+      if(j&&j.value==='yoq'){form.innerHTML='<div style="padding:18px;text-align:center"><div style="font-weight:800;font-size:18px">Rahmat!</div><div style="font-size:15px;color:#3f4a51;margin-top:6px;line-height:1.5">Darslar faqat Andijon shahridagi markazimizda, oflayn oʻtadi. Kelish imkoni boʻlganda bemalol qayta yozing.</div></div>';return;}
+      var JOY={shahar:'Andijon shahrida',viloyat:'Viloyatdan, kelib oʻqiy oladi'};
       var l=code(lang(form));var old=btn.innerHTML;btn.disabled=true;btn.innerHTML='Yuborilmoqda…';
       fetch('/api/ariza',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
         name:(nm&&nm.value.trim())||'2+6 sayt arizasi',phone:tel.value,language:l||'english',
-        formName:'2+6 sayt',page:location.pathname,note:l?'':'Til tanlanmagan (bosh sahifa)'})})
+        formName:'2+6 sayt',page:location.pathname,note:[j?'Joy: '+JOY[j.value]:'',l?'':'Til tanlanmagan (bosh sahifa)'].filter(Boolean).join(' · ')})})
       .then(function(r){return r.json()}).then(function(){
         form.innerHTML='<div style="padding:18px;text-align:center;font-weight:800;font-size:18px;color:#0F9F6E;width:100%">✓ Arizangiz qabul qilindi!<div style="font-weight:500;font-size:15px;color:#46536E;margin-top:6px">Menejerimiz tez orada qo\'ng\'iroq qiladi.</div></div>';
         if(window.fbq)fbq('track','Lead');
