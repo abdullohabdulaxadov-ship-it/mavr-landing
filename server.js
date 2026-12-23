@@ -144,7 +144,7 @@ async function handleAriza(req, res) {
 
     const name = clean(fields.name, 80) || 'Sayt arizasi';
     const phone = normalizePhone(fields.phone);
-    if (!phone || phone.replace(/\D/g, '').length < 9) return sendJson(res, 400, { ok: false, error: 'Telefon raqami kerak' });
+    if (!/^\+998\d{9}$/.test(phone)) return sendJson(res, 400, { ok: false, error: 'Telefon raqami kerak' });
     const LANGS = ['english', 'german', 'korean'];
     const language = LANGS.includes(fields.language) ? fields.language : 'english';
 
@@ -191,8 +191,26 @@ async function handleAriza(req, res) {
         // Lid hech qachon yo'qolmasligi kerak — xatoda ham diskka yoziladi
         const saved = await saveToInbox('lid', { ...lead, xato: err.message }, null);
         console.error('[ariza] CRM XATO:', err.message, '— diskka saqlandi:', saved + '.json');
+        retryLead(lead, 0);
         return sendJson(res, 200, { ok: true, saved: true });
     }
+}
+
+// CRM vaqtincha ishlamasa — lid 1, 5, 20 daqiqa va 1, 3 soatdan keyin qayta yuboriladi
+const RETRY_MIN = [1, 5, 20, 60, 180];
+function retryLead(lead, i) {
+    if (i >= RETRY_MIN.length) { console.error('[ariza] QAYTA YUBORILMADI (diskda bor):', lead.externalId); return; }
+    setTimeout(async () => {
+        try {
+            const r = await fetch(CRM_URL + '/api/leads', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-Webhook-Secret': CRM_WEBHOOK_SECRET },
+                body: JSON.stringify(lead), signal: AbortSignal.timeout(12000),
+            });
+            if (!r.ok) throw new Error('CRM javobi: ' + r.status);
+            console.log('[ariza] Qayta urinishda CRM\'ga tushdi:', lead.externalId);
+        } catch (err) { retryLead(lead, i + 1); }
+    }, RETRY_MIN[i] * 60000).unref();
 }
 
 // ── 2. Vakansiya arizasi -> HR Telegram kanali ──────────────────────────────
@@ -348,6 +366,11 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(302, { Location: to, 'Cache-Control': 'no-cache' });
         return res.end();
     }
+
+    // Eski havolalar (Instagram stories/highlights, bannerlar) -> yangi sahifalar
+    const OLD = { '/ingliz-tili': '/english', '/nemis-tili': '/german', '/koreys-tili': '/korean', '/2plus6': '/', '/2+6': '/' };
+    const oldTo = OLD[url.pathname.toLowerCase().replace(/\/+$/, '').replace('%2b', '+')];
+    if (oldTo) { res.writeHead(302, { Location: oldTo + url.search, 'Cache-Control': 'no-cache' }); return res.end(); }
 
     // Darslikdagi QR kodlar (mavr.uz/a/L01-A01, /h/L01, /v/L01-V1) → Mavr Student App
     const qr = /^\/([ahvAHV])\/([A-Za-z0-9-]{1,20})\/?$/.exec(url.pathname);
