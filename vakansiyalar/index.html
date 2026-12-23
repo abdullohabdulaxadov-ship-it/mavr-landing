@@ -69,7 +69,7 @@ body{margin:0;background:#fff}*{box-sizing:border-box}a{color:inherit;text-decor
 .m .final>*:not(.bg){position:relative}
 .m footer{padding:44px 20px 120px;margin-top:56px;border-top:1px solid var(--ln);font-size:15px;color:var(--mu);line-height:1.8}
 .m footer b{color:var(--ink);display:block;margin:22px 0 4px;font-size:15px}
-.m footer a{display:block;padding:7px 0}.m .rev{margin:10px 12px 0;padding:20px;border-radius:24px;background:var(--sf);display:flex;flex-direction:column;gap:10px}.m .rev .st{color:#F59E0B;letter-spacing:2px;font-size:16px}.m .rev blockquote{margin:0;font-size:17px;line-height:1.45;font-weight:600}.m .rev figcaption{margin-top:auto;font-size:14px;color:var(--mu)}.m .rev b{color:var(--ink);margin-right:8px}.m .dl{display:none}.m .ml{display:flex;gap:2px;margin-left:auto;margin-right:8px}.m .ml a{min-width:38px;height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--mu)}
+.m footer a{display:block;padding:10px 0;line-height:1.5}.m .rev{margin:10px 12px 0;padding:20px;border-radius:24px;background:var(--sf);display:flex;flex-direction:column;gap:10px}.m .rev .st{color:#F59E0B;letter-spacing:2px;font-size:16px}.m .rev blockquote{margin:0;font-size:17px;line-height:1.45;font-weight:600}.m .rev figcaption{margin-top:auto;font-size:14px;color:var(--mu)}.m .rev b{color:var(--ink);margin-right:8px}.m .dl{display:none}.m .ml{display:flex;gap:2px;margin-left:auto;margin-right:8px}.m .ml a{min-width:38px;height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--mu)}
 .m .bar{position:sticky;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));margin-top:-86px;display:grid;grid-template-columns:56px 1fr;gap:10px;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(221,229,237,.7)}
 .m .bar .btn{font-size:15px;white-space:nowrap;padding-left:16px}.m .bar .call{height:56px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--ln) inset,0 6px 16px rgba(29,29,29,.08);display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .m .vrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 20px 0;scrollbar-width:none}.m .vrow::-webkit-scrollbar{display:none}.m .vc{flex:none;width:250px;scroll-snap-align:center}.m .vc .th{position:relative;display:block;aspect-ratio:16/9;border-radius:24px;overflow:hidden;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ln),0 14px 30px rgba(30,27,75,.14)}.m .vc .th img{width:100%;height:100%;object-fit:cover;display:block}.m .vc .pl{position:absolute;right:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}.m .vc small{display:block;margin-top:10px;font-size:13px;color:var(--mu);font-weight:500}.m .vc b{display:block;font-family:"Plus Jakarta Sans";font-weight:600;font-size:19px;letter-spacing:-.3px}.m .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -160,7 +160,7 @@ if(q.get('utm_source')&&history.replaceState)history.replaceState(null,'',locati
 })();</script><script>
 (function(){
   function mPhone(v){var d=(v||'').replace(/\D/g,'');if(d.length===12&&d.indexOf('998')===0)d=d.slice(3);return d.length===9?'+998'+d:'';}
-  function mErr(form,el,t){var p=form.querySelector('.err');if(p){p.textContent=t;p.classList.add('on');}if(el){el.style.boxShadow='0 0 0 2px #DC2626 inset';el.setAttribute('aria-invalid','true');el.focus();}}
+  function mErr(form,el,t,btnErr){var p=form.querySelector('.err'),at=btnErr||el||(form.querySelector('.chips')&&!form.querySelector('input[name^=til]:checked')?form.querySelector('.chips').parentNode:form.querySelector('fieldset'));if(p){p.textContent=t;p.classList.add('on');if(at)at.insertAdjacentElement('afterend',p);if(!el&&at)at.scrollIntoView({block:'center',behavior:'smooth'});}if(el){el.style.boxShadow='0 0 0 2px #DC2626 inset';el.setAttribute('aria-invalid','true');el.focus();}}
   function mClr(form){var p=form.querySelector('.err');if(p)p.classList.remove('on');form.querySelectorAll('[aria-invalid]').forEach(function(e){e.style.boxShadow='';e.removeAttribute('aria-invalid');});form.querySelectorAll('.locq,.chips').forEach(function(e){e.style.outline='';});}
   var PAGE_LANG=document.body.dataset.lang||'';
   function lang(form){var r=form.querySelector('input[type=radio][name^=til]:checked');if(r)return r.value;var s=form.querySelector('select');if(s)return s.value;return PAGE_LANG;}
@@ -185,7 +185,7 @@ if(q.get('utm_source')&&history.replaceState)history.replaceState(null,'',locati
       .then(function(r){return r.json().then(function(d){if(!r.ok||!d.ok)throw 0;return d;});}).then(function(){
         form.innerHTML='<div style="padding:18px;text-align:center;font-weight:800;font-size:18px;color:#0F9F6E;width:100%">✓ Arizangiz qabul qilindi!<div style="font-weight:500;font-size:15px;color:#46536E;margin-top:6px">Menejerimiz ish vaqtida qoʻngʻiroq qiladi.</div></div>';
         if(window.fbq)fbq('track','Lead');
-      }).catch(function(){btn.disabled=false;btn.innerHTML=old;mErr(form,null,'Ariza yuborilmadi. Qayta bosing yoki qoʻngʻiroq qiling: +998 90 773 32 32');});
+      }).catch(function(){btn.disabled=false;btn.innerHTML=old;mErr(form,null,'Ariza yuborilmadi. Qayta bosing yoki qoʻngʻiroq qiling: +998 90 773 32 32',btn);});
     });
   });
 })();
@@ -196,7 +196,7 @@ document.querySelectorAll('#filt [data-f]').forEach(function(b){b.addEventListen
 document.querySelectorAll('#filt [data-f]').forEach(function(x){var on=x===b;x.style.background=on?'#1d1d1d':'#fff';x.style.color=on?'#fff':'';x.style.boxShadow=on?'none':'0 0 0 1px #dde5ed inset';});
 document.querySelectorAll('#vlist [data-cat]').forEach(function(c){c.style.display=(k==='all'||c.dataset.cat===k)?'':'none';});});});
 f.addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('vn'),p=document.getElementById('vp');
-var pe=f.querySelector('.err');function E(el,t){pe.textContent=t;pe.classList.add('on');if(el){el.style.boxShadow='0 0 0 2px #DC2626 inset';el.focus();}}
+var pe=f.querySelector('.err');function E(el,t){pe.textContent=t;pe.classList.add('on');(el||f.querySelector('button')).insertAdjacentElement('afterend',pe);if(el){el.style.boxShadow='0 0 0 2px #DC2626 inset';el.focus();}}
 pe.classList.remove('on');n.style.boxShadow=p.style.boxShadow=sel.style.boxShadow='';if(!n.value.trim())return E(n,'Ism va familiyangizni yozing');
 var dg=p.value.replace(/\D/g,'');if(dg.length===12&&dg.indexOf('998')===0)dg=dg.slice(3);if(dg.length!==9)return E(p,'Raqam toʻliq emas. Masalan: 90 123 45 67');
 if(!sel.value)return E(sel,'Vakansiyani tanlang');var btn=f.querySelector('button'),old=btn.innerHTML;btn.disabled=true;btn.innerHTML='Yuborilmoqda…';
