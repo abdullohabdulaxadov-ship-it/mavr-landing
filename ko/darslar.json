@@ -96,5 +96,157 @@
    "Chiqish testi"
   ],
   "_": "Hangul 2 · 이거 뭐예요?"
+ },
+ "L03": {
+  "L03-A01": [
+   "1",
+   "Eslaymiz"
+  ],
+  "L03-A02": [
+   "3",
+   "Ko‘chib o‘tish"
+  ],
+  "L03-A03": [
+   "2",
+   "Davlat va kasb"
+  ],
+  "L03-A04": [
+   "7",
+   "O‘qing va javob bering"
+  ],
+  "L03-A05": [
+   "8",
+   "Til almashish klubi"
+  ],
+  "L03-A06": [
+   "B",
+   "Gap diktanti"
+  ],
+  "L03-A07": [
+   "11",
+   "So‘zlar ro‘yxati"
+  ],
+  "L03-A08": [
+   "16",
+   "Sinf iboralari"
+  ],
+  "L03-T01": [
+   "✓",
+   "Chiqish testi"
+  ],
+  "_": "Tanishuv · 저는 우즈베키스탄 사람입니다"
+ },
+ "L04": {
+  "L04-A01": [
+   "1",
+   "Eslaymiz"
+  ],
+  "L04-A02": [
+   "2",
+   "Atrofimizdagi narsalar"
+  ],
+  "L04-A03": [
+   "6",
+   "Xitoycha sonlar"
+  ],
+  "L04-A04": [
+   "7",
+   "Raqamni yozing"
+  ],
+  "L04-A05": [
+   "9",
+   "O‘qing va rollarda o‘ynang"
+  ],
+  "L04-A06": [
+   "8",
+   "Topilmalar byurosi"
+  ],
+  "L04-A07": [
+   "B",
+   "Gap diktanti"
+  ],
+  "L04-A08": [
+   "12",
+   "So‘zlar ro‘yxati"
+  ],
+  "L04-A09": [
+   "16",
+   "의 ning uch o‘qilishi"
+  ],
+  "L04-T01": [
+   "✓",
+   "Chiqish testi"
+  ],
+  "_": "Bu kimniki? · 이 지갑은 누구 거예요?"
+ },
+ "L05": {
+  "L05-A01": [
+   "1",
+   "Eslaymiz"
+  ],
+  "L05-A02": [
+   "2",
+   "Oila — 가족"
+  ],
+  "L05-A03": [
+   "5",
+   "Sanaymiz"
+  ],
+  "L05-A04": [
+   "8",
+   "O‘qing va javob bering"
+  ],
+  "L05-A05": [
+   "9",
+   "Uch suhbatdosh"
+  ],
+  "L05-A06": [
+   "B",
+   "Gap diktanti"
+  ],
+  "L05-A07": [
+   "12",
+   "So‘zlar ro‘yxati"
+  ],
+  "L05-T01": [
+   "✓",
+   "Chiqish testi"
+  ],
+  "_": "Oilam · 가족이 몇 명이에요?"
+ },
+ "L06": {
+  "L06-A01": [
+   "1",
+   "Eslaymiz"
+  ],
+  "L06-A02": [
+   "2",
+   "Shahar joylari"
+  ],
+  "L06-A03": [
+   "7",
+   "O‘nlik + birlik"
+  ],
+  "L06-A04": [
+   "8",
+   "O‘qing va xaritani to‘ldiring"
+  ],
+  "L06-A05": [
+   "9",
+   "Savdo markazida"
+  ],
+  "L06-A06": [
+   "B",
+   "Gap diktanti"
+  ],
+  "L06-A07": [
+   "12",
+   "So‘zlar ro‘yxati"
+  ],
+  "L06-T01": [
+   "✓",
+   "Chiqish testi"
+  ],
+  "_": "Qayerda? · 화장실이 어디에 있어요?"
  }
 }
