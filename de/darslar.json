@@ -160,5 +160,131 @@
    "Hast du am Samstag Zeit?"
   ],
   "_": "Ein ganz normaler Tag"
+ },
+ "L07": {
+  "L07-A01": [
+   "4",
+   "Hobbys und Freizeit"
+  ],
+  "L07-A02": [
+   "5",
+   "Wie oft?"
+  ],
+  "L07-A03": [
+   "9",
+   "sp-, st-, sch"
+  ],
+  "L07-A04": [
+   "17",
+   "Radio-Umfrage: Was machst du in der Freizeit?"
+  ],
+  "L07-A05": [
+   "18",
+   "Ein Verein sucht Mitglieder"
+  ],
+  "_": "Freizeit"
+ },
+ "L08": {
+  "L08-A01": [
+   "4",
+   "Schule, Ausbildung, Arbeit"
+  ],
+  "L08-A02": [
+   "8",
+   "w / v / f"
+  ],
+  "L08-A03": [
+   "17",
+   "Gespräch in der Pause"
+  ],
+  "L08-A04": [
+   "18",
+   "Beratung: Was will ich lernen?"
+  ],
+  "_": "Arbeit, Schule, Pläne"
+ },
+ "L09": {
+  "L09-A01": [
+   "4",
+   "Orte und Gebäude"
+  ],
+  "L09-A02": [
+   "5",
+   "Wie ist die Stadt?"
+  ],
+  "L09-A03": [
+   "8",
+   "ich-Laut und ach-Laut"
+  ],
+  "L09-A04": [
+   "17",
+   "Stadtführung in Hamburg"
+  ],
+  "L09-A05": [
+   "18",
+   "Neu in der Stadt"
+  ],
+  "_": "Meine Stadt"
+ },
+ "L10": {
+  "L10-A01": [
+   "4",
+   "Unterwegs in der Stadt"
+  ],
+  "L10-A02": [
+   "5",
+   "Den Weg erklären"
+  ],
+  "L10-A03": [
+   "9",
+   "Vokale: lang oder kurz?"
+  ],
+  "L10-A04": [
+   "17",
+   "Vier Wege"
+  ],
+  "L10-A05": [
+   "18",
+   "Gemischtes Hören: vier Szenen"
+  ],
+  "_": "Auf dem Weg"
+ },
+ "L11": {
+  "L11-A01": [
+   "4",
+   "Verkehrsmittel und Reise"
+  ],
+  "L11-A02": [
+   "8",
+   "r am Anfang und am Ende"
+  ],
+  "L11-A03": [
+   "16",
+   "Durchsagen: Achtung, bitte!"
+  ],
+  "L11-A04": [
+   "17",
+   "Am Schalter: eine Fahrkarte, bitte!"
+  ],
+  "_": "Unterwegs"
+ },
+ "L12": {
+  "L12-A01": [
+   "4",
+   "Berufe und Arbeit"
+  ],
+  "L12-A02": [
+   "8",
+   "-in, -innen · Wortakzent"
+  ],
+  "L12-A03": [
+   "15",
+   "Auf der Berufsmesse"
+  ],
+  "L12-A04": [
+   "16",
+   "Quiz: Was bin ich?"
+  ],
+  "_": "Berufe"
  }
 }
