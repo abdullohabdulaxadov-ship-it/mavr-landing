@@ -1,0 +1,164 @@
+{
+ "L01": {
+  "L01-A01": [
+   "1",
+   "Diese Wörter kennst du schon!"
+  ],
+  "L01-A02": [
+   "3",
+   "Begrüßung und Abschied"
+  ],
+  "L01-A03": [
+   "4",
+   "Länder und Sprachen"
+  ],
+  "L01-A04": [
+   "7",
+   "Das Alphabet"
+  ],
+  "L01-A05": [
+   "8",
+   "Die Satzmelodie"
+  ],
+  "L01-A06": [
+   "9",
+   "Zwei Gespräche"
+  ],
+  "L01-A07": [
+   "10",
+   "Vier Menschen, vier Städte"
+  ],
+  "L01-A08": [
+   "20",
+   "Der erste Kurstag"
+  ],
+  "L01-A09": [
+   "22",
+   "Ein Anruf bei der Sprachschule"
+  ],
+  "_": "Hallo! Wer bist du?"
+ },
+ "L02": {
+  "L02-A01": [
+   "4",
+   "Zahlen 0–20"
+  ],
+  "L02-A02": [
+   "5",
+   "Zahlen 21–1000"
+  ],
+  "L02-A03": [
+   "8",
+   "Adresse und Kontakt"
+  ],
+  "L02-A04": [
+   "10",
+   "ei oder ie? · Buchstabieren"
+  ],
+  "L02-A05": [
+   "21",
+   "Eine Karte für die Bibliothek"
+  ],
+  "L02-A06": [
+   "23",
+   "Vier Durchsagen"
+  ],
+  "_": "Zahlen und Daten"
+ },
+ "L03": {
+  "L03-A01": [
+   "4",
+   "Die Familie"
+  ],
+  "L03-A02": [
+   "6",
+   "Berufe"
+  ],
+  "L03-A03": [
+   "9",
+   "Lang oder kurz? · -er"
+  ],
+  "L03-A04": [
+   "20",
+   "Fotos zeigen: Wer ist wer?"
+  ],
+  "L03-A05": [
+   "22",
+   "Interview mit Zwillingen"
+  ],
+  "_": "Meine Leute"
+ },
+ "L04": {
+  "L04-A01": [
+   "4",
+   "Dinge und Geräte"
+  ],
+  "L04-A02": [
+   "5",
+   "Farben und Zustand"
+  ],
+  "L04-A03": [
+   "9",
+   "Umlaut im Plural"
+  ],
+  "L04-A04": [
+   "18",
+   "Der Laptop"
+  ],
+  "L04-A05": [
+   "19",
+   "Im Fundbüro"
+  ],
+  "_": "Was brauchst du?"
+ },
+ "L05": {
+  "L05-A01": [
+   "4",
+   "Lebensmittel"
+  ],
+  "L05-A02": [
+   "5",
+   "Mengen"
+  ],
+  "L05-A03": [
+   "9",
+   "ü/u · ö/o"
+  ],
+  "L05-A04": [
+   "17",
+   "Im Supermarkt"
+  ],
+  "L05-A05": [
+   "18",
+   "Auf dem Markt"
+  ],
+  "_": "Einkaufen"
+ },
+ "L06": {
+  "L06-A01": [
+   "4",
+   "Wie spät ist es?"
+  ],
+  "L06-A02": [
+   "6",
+   "Die Woche"
+  ],
+  "L06-A03": [
+   "7",
+   "Mein Tag: Wörter"
+  ],
+  "L06-A04": [
+   "9",
+   "Wortakzent"
+  ],
+  "L06-A05": [
+   "17",
+   "Vlog: Mein Tag in Leipzig"
+  ],
+  "L06-A06": [
+   "18",
+   "Hast du am Samstag Zeit?"
+  ],
+  "_": "Ein ganz normaler Tag"
+ }
+}
