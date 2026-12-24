@@ -62,6 +62,7 @@ const MIME = {
     '.woff2': 'font/woff2',
     '.txt': 'text/plain; charset=utf-8',
     '.xml': 'application/xml; charset=utf-8',
+    '.mp3': 'audio/mpeg',
 };
 
 // ── Yordamchilar ────────────────────────────────────────────────────────────
@@ -339,6 +340,20 @@ function serveStatic(req, res, urlPath) {
             return;
         }
         const ext = path.extname(file).toLowerCase();
+        // Audio: iPhone (Safari) bo'lak-bo'lak so'raydi (Range), 206 javobsiz ijro etmaydi
+        if (ext === '.mp3') {
+            const h = { 'Content-Type': 'audio/mpeg', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' };
+            const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+            if (m && (m[1] || m[2])) {
+                const start = m[1] ? Number(m[1]) : Math.max(0, buf.length - Number(m[2]));
+                const end = m[1] && m[2] ? Math.min(Number(m[2]), buf.length - 1) : buf.length - 1;
+                if (start > end || start >= buf.length) { res.writeHead(416, { 'Content-Range': `bytes */${buf.length}` }); return res.end(); }
+                res.writeHead(206, { ...h, 'Content-Range': `bytes ${start}-${end}/${buf.length}`, 'Content-Length': end - start + 1 });
+                return res.end(buf.subarray(start, end + 1));
+            }
+            res.writeHead(200, { ...h, 'Content-Length': buf.length });
+            return res.end(buf);
+        }
         res.writeHead(200, {
             'Content-Type': MIME[ext] || 'application/octet-stream',
             // CSS/JS tez-tez yangilanadi — brauzer eski nusxada qolib ketmasin
@@ -371,6 +386,13 @@ const server = http.createServer(async (req, res) => {
     const OLD = { '/ingliz-tili': '/english', '/nemis-tili': '/german', '/koreys-tili': '/korean', '/2plus6': '/', '/2+6': '/' };
     const oldTo = OLD[url.pathname.toLowerCase().replace(/\/+$/, '').replace('%2b', '+')];
     if (oldTo) { res.writeHead(302, { Location: oldTo + url.search, 'Cache-Control': 'no-cache' }); return res.end(); }
+
+    // Koreys darsligi QR kodlari: /ko/a/L01-A01 (audio), /ko/a/L01 (dars audiolari), /ko/h/L01 (uy vazifasi → Student App)
+    if (/^\/ko\/a\/L\d\d(-[AT]\d\d)?\/?$/i.test(url.pathname)) return serveStatic(req, res, '/ko/index.html');
+    if (/^\/ko\/h\/L\d\d\/?$/i.test(url.pathname)) {
+        res.writeHead(302, { Location: 'https://mavriyat.uz/student', 'Cache-Control': 'no-cache' });
+        return res.end();
+    }
 
     // Darslikdagi QR kodlar (mavr.uz/a/L01-A01, /h/L01, /v/L01-V1) → Mavr Student App
     const qr = /^\/([ahvAHV])\/([A-Za-z0-9-]{1,20})\/?$/.exec(url.pathname);

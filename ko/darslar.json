@@ -1,0 +1,100 @@
+{
+ "L01": {
+  "L01-A01": [
+   "1",
+   "Birinchi iboralar"
+  ],
+  "L01-A02": [
+   "2",
+   "Ko‘ring, tinglang, takrorlang"
+  ],
+  "L01-A03": [
+   "3",
+   "Qaysi biri?"
+  ],
+  "L01-A04": [
+   "4",
+   "Ko‘ring, tinglang, takrorlang"
+  ],
+  "L01-A05": [
+   "7",
+   "Nafasli yoki nafassiz?"
+  ],
+  "L01-A06": [
+   "9",
+   "24 ta so‘z"
+  ],
+  "L01-A07": [
+   "10",
+   "Eshitgan so‘zingizni belgilang"
+  ],
+  "L01-A08": [
+   "11",
+   "Diktant"
+  ],
+  "L01-A09": [
+   "12",
+   "Salom, buyurtma, xayr"
+  ],
+  "L01-A10": [
+   "13",
+   "So‘zlar ro‘yxati"
+  ],
+  "L01-T01": [
+   "✓",
+   "Chiqish testi"
+  ],
+  "_": "Hangul 1 · 안녕하세요!"
+ },
+ "L02": {
+  "L02-A01": [
+   "1",
+   "Eslaymiz"
+  ],
+  "L02-A02": [
+   "2",
+   "Ikki unli — bitta tovush"
+  ],
+  "L02-A03": [
+   "3",
+   "Qaysi biri?"
+  ],
+  "L02-A04": [
+   "5",
+   "Uch xil tovush: 가 — 카 — 까"
+  ],
+  "L02-A05": [
+   "7",
+   "Faqat 7 ta tovush"
+  ],
+  "L02-A06": [
+   "9",
+   "Oxiri qanday tugadi?"
+  ],
+  "L02-A07": [
+   "10",
+   "24 ta so‘z"
+  ],
+  "L02-A08": [
+   "11",
+   "Diktant"
+  ],
+  "L02-A09": [
+   "12",
+   "Bu nima? Qimmatmi?"
+  ],
+  "L02-A10": [
+   "C",
+   "Gap diktanti"
+  ],
+  "L02-A11": [
+   "13",
+   "So‘zlar ro‘yxati"
+  ],
+  "L02-T01": [
+   "✓",
+   "Chiqish testi"
+  ],
+  "_": "Hangul 2 · 이거 뭐예요?"
+ }
+}
