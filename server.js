@@ -397,6 +397,9 @@ const server = http.createServer(async (req, res) => {
     // Nemis darsligi QR kodlari: /de/a/L01-A01 (audio), /de/a/L01 (dars audiolari)
     if (/^\/de\/a\/L\d\d(-A\d\d)?\/?$/i.test(url.pathname)) return serveStatic(req, res, '/de/index.html');
 
+    // Ingliz tili yangi darsligi QR kodlari: /a2/L01-A01 (audio), /a2/L01 (dars audiolari)
+    if (/^\/a2\/L\d{2,3}(-A\d\d)?\/?$/i.test(url.pathname)) return serveStatic(req, res, '/a2/index.html');
+
     // Darslikdagi QR kodlar (mavr.uz/a/L01-A01, /h/L01, /v/L01-V1) → Mavr Student App
     const qr = /^\/([ahvAHV])\/([A-Za-z0-9-]{1,20})\/?$/.exec(url.pathname);
     if (qr) {
